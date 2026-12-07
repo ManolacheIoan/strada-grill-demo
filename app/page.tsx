@@ -50,8 +50,8 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 md:pb-20 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             <div>
               <p className="eyebrow">{site.hero.eyebrow}</p>
-              <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
-                {site.hero.titleA} <span className="text-peach">{site.hero.titleB}</span>
+              <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[clamp(3.2rem,5.2vw,3.85rem)]">
+                {site.hero.titleA} <span className="block text-peach">{site.hero.titleB}</span>
               </h1>
               <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-white/75">{site.hero.subtitle}</p>
               <div className="rise rise-2 mt-8 flex flex-col gap-3 sm:flex-row">
