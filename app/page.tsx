@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Armchair, ArrowRight, ArrowUpRight, Bike, CakeSlice, MapPin, Navigation, Phone, Smartphone, Star, Store, Wallet, Zap,
+  Armchair, ArrowRight, ArrowUpRight, Bike, CakeSlice, MapPin, Navigation, Phone, Smartphone, Store, Wallet, Zap,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -13,18 +13,6 @@ import { site, formatPrice, TBD } from "@/content/site";
 export const metadata: Metadata = { alternates: { canonical: "./" }, openGraph: { url: "./" } };
 
 const tel = `tel:${site.phoneE164}`;
-
-function Stars({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <span className="flex text-chair-yellow" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => <Star key={i} className={className} fill="currentColor" strokeWidth={0} />)}
-      <span className="relative">
-        <Star className={`${className} text-current opacity-25`} fill="currentColor" strokeWidth={0} />
-        <span className="absolute inset-0 w-[10%] overflow-hidden"><Star className={className} fill="currentColor" strokeWidth={0} /></span>
-      </span>
-    </span>
-  );
-}
 
 export default function Home() {
   const { offer, delivery } = site;
@@ -59,18 +47,14 @@ export default function Home() {
                 <a href="#meniu" className="btn btn-outline-light text-base sm:text-lg">Vezi meniul <ArrowRight aria-hidden="true" className="h-5 w-5" /></a>
               </div>
               <div className="rise rise-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-6">
-                <a href={site.google.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
-                  <span className="font-display text-3xl font-bold">{site.google.rating}</span>
-                  <span>
-                    <Stars />
-                    <span className="mt-0.5 flex items-center gap-1 text-xs text-white/65 group-hover:text-white">{site.google.reviewsLabel} pe Google <ArrowUpRight aria-hidden="true" className="h-3 w-3" /></span>
-                  </span>
+                <a href={site.google.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-medium text-white/75 hover:text-white">
+                  Vezi recenziile pe Google <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </a>
-                <span className="hidden h-9 w-px bg-white/10 sm:block" aria-hidden="true" />
-                <span className="flex items-center gap-3">
-                  <span className="font-display text-3xl font-bold">{site.facebook.followers}</span>
-                  <span className="text-xs leading-tight text-white/65">urmăritori<br />pe Facebook [exemplu]</span>
-                </span>
+                {site.facebook.url && (
+                  <a href={site.facebook.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-medium text-white/75 hover:text-white">
+                    Facebook <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -232,18 +216,11 @@ export default function Home() {
 
         {/* RECENZII */}
         <section aria-labelledby="recenzii-titlu" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 md:pb-20">
-          <div data-reveal className="card card-static grid items-center gap-6 p-7 sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-12">
-            <div className="flex items-center gap-5">
-              <span className="font-display text-7xl font-bold tracking-tight">{site.google.rating}</span>
-              <span>
-                <Stars className="h-5 w-5" />
-                <span className="mt-1.5 block text-sm font-medium text-ink-soft">din 5, pe Google</span>
-              </span>
-            </div>
+          <div data-reveal className="card card-static grid items-center gap-6 p-7 sm:p-10 md:grid-cols-[1fr_auto] md:gap-12">
             <div>
               <p className="eyebrow">Recenzii</p>
-              <h2 id="recenzii-titlu" className="mt-2 font-display text-2xl font-bold tracking-tight">{site.google.reviews} de clienți și-au spus părerea <span className="tbd">[exemplu]</span></h2>
-              <p className="mt-1.5 text-ink-soft">Citește recenziile direct pe Google. Pe Facebook ne urmăresc {site.facebook.followersText}.</p>
+              <h2 id="recenzii-titlu" className="mt-2 font-display text-2xl font-bold tracking-tight">Ce spun clienții, direct pe Google</h2>
+              <p className="mt-1.5 text-ink-soft">Nu publicăm aici recenzii copiate sau scrise de noi. Le găsești pe profilul nostru de Google.</p>
             </div>
             <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col">
               <a href={site.google.url} target="_blank" rel="noopener noreferrer" className="btn btn-dark">Vezi recenziile pe Google <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a>

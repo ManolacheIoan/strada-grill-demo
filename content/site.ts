@@ -21,15 +21,9 @@ export const site = {
   /** Endpoint Formspree (ex. "https://formspree.io/f/abcdwxyz"). Gol = formularul propune WhatsApp / telefon. */
   formspreeEndpoint: "",
   google: {
-    rating: "4,6",
-    ratingValue: 4.6,
-    reviews: "300",
-    reviewsLabel: "300 de recenzii [exemplu]",
     url: "https://www.google.com/maps/search/?api=1&query=fast+food+Tecuci",
   },
   facebook: {
-    followers: "2.000",
-    followersText: "2.000 de oameni [exemplu]",
     url: "https://www.facebook.com/",
   },
   mapEmbed: "https://maps.google.com/maps?q=45.8486,27.4339&z=15&output=embed",
